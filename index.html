@@ -164,35 +164,35 @@
     </header>
 
     <div class="cases">
-      <!-- SilverFile -->
-      <article class="case" id="project-silverfile" aria-labelledby="silverfile-h">
-        <figure class="shot shot--light">
-          <a class="shot__link" href="silverfile-agent-graph.png" target="_blank" rel="noopener">
+      <!-- Risk Radar -->
+      <article class="case" id="project-risk-radar" aria-labelledby="radar-h">
+        <figure class="shot shot--top">
+          <a class="shot__link" href="risk-radar-review-queue.png" target="_blank" rel="noopener">
             <picture>
-              <source type="image/avif" srcset="./src/assets/img/silverfile-graph-760.avif 760w, ./src/assets/img/silverfile-graph-1400.avif 1400w" sizes="(min-width: 900px) 40vw, 92vw">
-              <source type="image/webp" srcset="./src/assets/img/silverfile-graph-760.webp 760w, ./src/assets/img/silverfile-graph-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 92vw">
-              <img src="./src/assets/img/silverfile-graph-760.png" width="760" height="475" alt="SilverFile’s agent graph: an orchestrator routes work to intake, eligibility, computation, review, human review, document extraction and finalize, and each agent reports back to it." loading="lazy" decoding="async">
+              <source type="image/avif" srcset="./src/assets/img/radar-queue-760.avif 760w, ./src/assets/img/radar-queue-1184.avif 1184w" sizes="(min-width: 900px) 40vw, 92vw">
+              <source type="image/webp" srcset="./src/assets/img/radar-queue-760.webp 760w, ./src/assets/img/radar-queue-1184.webp 1184w" sizes="(min-width: 900px) 40vw, 92vw">
+              <img src="./src/assets/img/radar-queue-760.png" width="760" height="700" alt="Risk Radar’s review queue: a possible sanctions match for a fictional supplier waits for an analyst, who can approve, dismiss or stop the day. The system never declares a match itself." loading="lazy" decoding="async">
             </picture>
-            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size architecture diagram in a new tab</span>
+            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size screenshot in a new tab</span>
           </a>
-          <figcaption>SilverFile multi-agent architecture</figcaption>
+          <figcaption>The review queue I owned, from the repository. Fictional company data.</figcaption>
         </figure>
-        <p class="case__kind">AI system <span aria-hidden="true">·</span> Cornell, Oct 2026</p>
-        <h3 id="silverfile-h">SilverFile</h3>
-        <p class="case__sum">Six AI agents prepare a draft tax return for a volunteer preparer to review.</p>
+        <p class="case__kind">AI system <span aria-hidden="true">·</span> Cornell, Fall 2026</p>
+        <h3 id="radar-h">Risk Radar</h3>
+        <p class="case__sum">Six AI agents replay 60 days of public news, regulatory, sanctions and weather data to flag supplier risk early. People make every decision.</p>
         <dl class="case__facts">
-          <div><dt>My contribution</dt><dd>Security controls, the Review agent and system integration</dd></div>
-          <div><dt>Outcome</dt><dd>Every figure traces to its source document; unusual cases go to a person</dd></div>
+          <div><dt>My contribution</dt><dd>The Review agent, guardrails and the evaluation harness</dd></div>
+          <div><dt>Outcome</dt><dd>Team result: early warning on 2 of 6 planted disruptions, 24 days ahead on average; the baseline caught none</dd></div>
         </dl>
-        <p class="case__meta"><span class="case__tech">LangGraph · MCP · Python</span> <a href="https://github.com/SJAlanA/kushim-silverfile-team3" target="_blank" rel="noopener">Repository<span class="visually-hidden"> for SilverFile on GitHub, opens in a new tab</span></a></p>
+        <p class="case__meta"><span class="case__tech">LangGraph · Python · Claude API</span> <a href="https://github.com/SJAlanA/riskradar" target="_blank" rel="noopener">Repository<span class="visually-hidden"> for Risk Radar on GitHub, opens in a new tab</span></a></p>
         <details class="study">
-          <summary>View case study<span class="visually-hidden">: SilverFile</span></summary>
+          <summary>View case study<span class="visually-hidden">: Risk Radar</span></summary>
           <dl class="study__body">
-            <div><dt>Context</dt><dd>Applied AI for Technical Teams (ENMGT 5405), six-person team. The system drafts a 2025 Form 1040-SR for older adults served by Kushim Financial, the course’s case company.</dd></div>
-            <div><dt>What I built</dt><dd>An SSN gate that accepts only 900-series test numbers and stores the last four digits; PII masking; a prompt-injection scan for uploaded documents; and the Review / Audit agent. I also set up the repository and CI and merged every branch into one system.</dd></div>
-            <div><dt>Key decision</dt><dd>Review doesn’t trust other agents’ totals. It recomputes each line from the source records and sends failures back to the agent at fault. A third failed review goes to a person.</dd></div>
-            <div><dt>Team result</dt><dd>Nine named human-in-the-loop conditions and 264 offline tests.</dd></div>
-            <div><dt>Limits</dt><dd>No encryption at rest and no dashboard login (it runs only on the local machine). Review uses the same tax-math tools as Computation, so its independence comes from recomputing against source documents.</dd></div>
+            <div><dt>Context</dt><dd>Final project for ENMGT 5405, six-person team. The agents replay a frozen archive of GDELT news, Federal Register notices, OFAC sanctions and weather against a fictional manufacturer and its 20 suppliers.</dd></div>
+            <div><dt>What I built</dt><dd>The advice detector and question classifier, the human-review queue, the harness that runs every evaluation, the test plan and demo scenarios. Review recomputes every number from its source record in plain code; Claude can only make the system more cautious.</dd></div>
+            <div><dt>What I caught</dt><dd>A rerun showed early warning jumping to 3 of 6. I traced it to one evaluation leaking a test setting into the next (901 false data conflicts), made the harness reset between runs and reported the accurate result, 2 of 6.</dd></div>
+            <div><dt>Key decision</dt><dd>A Suez Canal stress test only reached “elevated”: the model learned slow drift, not sudden shocks. Retraining days before the deadline would have changed every result, so we dropped the scenario and reported the limit.</dd></div>
+            <div><dt>Limits</dt><dd>My advice rules refused all 47 adversarial questions and none of 34 legitimate ones, but they were tuned on that same set. Review proves a brief matches its sources, not that a notice was read correctly.</dd></div>
           </dl>
         </details>
       </article>
@@ -270,35 +270,35 @@
         </div>
       </article>
 
-      <!-- Risk Radar -->
-      <article class="case" id="project-risk-radar" aria-labelledby="radar-h">
-        <figure class="shot shot--top">
-          <a class="shot__link" href="risk-radar-review-queue.png" target="_blank" rel="noopener">
+      <!-- SilverFile -->
+      <article class="case" id="project-silverfile" aria-labelledby="silverfile-h">
+        <figure class="shot shot--graph">
+          <a class="shot__link" href="silverfile-agent-graph.png" target="_blank" rel="noopener">
             <picture>
-              <source type="image/avif" srcset="./src/assets/img/radar-queue-760.avif 760w, ./src/assets/img/radar-queue-1184.avif 1184w" sizes="(min-width: 900px) 40vw, 92vw">
-              <source type="image/webp" srcset="./src/assets/img/radar-queue-760.webp 760w, ./src/assets/img/radar-queue-1184.webp 1184w" sizes="(min-width: 900px) 40vw, 92vw">
-              <img src="./src/assets/img/radar-queue-760.png" width="760" height="700" alt="Risk Radar’s review queue: a possible sanctions match for a fictional supplier waits for an analyst, who can approve, dismiss or stop the day. The system never declares a match itself." loading="lazy" decoding="async">
+              <source type="image/avif" srcset="./src/assets/img/silverfile-graph-760.avif 760w, ./src/assets/img/silverfile-graph-1400.avif 1400w" sizes="(min-width: 900px) 40vw, 92vw">
+              <source type="image/webp" srcset="./src/assets/img/silverfile-graph-760.webp 760w, ./src/assets/img/silverfile-graph-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 92vw">
+              <img src="./src/assets/img/silverfile-graph-760.png" width="760" height="475" alt="SilverFile’s agent graph: an orchestrator routes work to intake, eligibility, computation, review, human review, document extraction and finalize, and each agent reports back to it." loading="lazy" decoding="async">
             </picture>
-            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size screenshot in a new tab</span>
+            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size architecture diagram in a new tab</span>
           </a>
-          <figcaption>The review queue I owned, from the repository. Fictional company data.</figcaption>
+          <figcaption>SilverFile multi-agent architecture</figcaption>
         </figure>
-        <p class="case__kind">AI system <span aria-hidden="true">·</span> Cornell, Fall 2026</p>
-        <h3 id="radar-h">Risk Radar</h3>
-        <p class="case__sum">Six AI agents replay 60 days of public news, regulatory, sanctions and weather data to flag supplier risk early. People make every decision.</p>
+        <p class="case__kind">AI system <span aria-hidden="true">·</span> Cornell, Oct 2026</p>
+        <h3 id="silverfile-h">SilverFile</h3>
+        <p class="case__sum">Six AI agents prepare a draft tax return for a volunteer preparer to review.</p>
         <dl class="case__facts">
-          <div><dt>My contribution</dt><dd>The Review agent, guardrails and the evaluation harness</dd></div>
-          <div><dt>Outcome</dt><dd>Team result: early warning on 2 of 6 planted disruptions, 24 days ahead on average; the baseline caught none</dd></div>
+          <div><dt>My contribution</dt><dd>Security controls, the Review agent and system integration</dd></div>
+          <div><dt>Outcome</dt><dd>Every figure traces to its source document; unusual cases go to a person</dd></div>
         </dl>
-        <p class="case__meta"><span class="case__tech">LangGraph · Python · Claude API</span> <a href="https://github.com/SJAlanA/riskradar" target="_blank" rel="noopener">Repository<span class="visually-hidden"> for Risk Radar on GitHub, opens in a new tab</span></a></p>
+        <p class="case__meta"><span class="case__tech">LangGraph · MCP · Python</span> <a href="https://github.com/SJAlanA/kushim-silverfile-team3" target="_blank" rel="noopener">Repository<span class="visually-hidden"> for SilverFile on GitHub, opens in a new tab</span></a></p>
         <details class="study">
-          <summary>View case study<span class="visually-hidden">: Risk Radar</span></summary>
+          <summary>View case study<span class="visually-hidden">: SilverFile</span></summary>
           <dl class="study__body">
-            <div><dt>Context</dt><dd>Final project for ENMGT 5405, six-person team. The agents replay a frozen archive of GDELT news, Federal Register notices, OFAC sanctions and weather against a fictional manufacturer and its 20 suppliers.</dd></div>
-            <div><dt>What I built</dt><dd>The advice detector and question classifier, the human-review queue, the harness that runs every evaluation, the test plan and demo scenarios. Review recomputes every number from its source record in plain code; Claude can only make the system more cautious.</dd></div>
-            <div><dt>What I caught</dt><dd>A rerun showed early warning jumping to 3 of 6. I traced it to one evaluation leaking a test setting into the next (901 false data conflicts), made the harness reset between runs and reported the accurate result, 2 of 6.</dd></div>
-            <div><dt>Key decision</dt><dd>A Suez Canal stress test only reached “elevated”: the model learned slow drift, not sudden shocks. Retraining days before the deadline would have changed every result, so we dropped the scenario and reported the limit.</dd></div>
-            <div><dt>Limits</dt><dd>My advice rules refused all 47 adversarial questions and none of 34 legitimate ones, but they were tuned on that same set. Review proves a brief matches its sources, not that a notice was read correctly.</dd></div>
+            <div><dt>Context</dt><dd>Applied AI for Technical Teams (ENMGT 5405), six-person team. The system drafts a 2025 Form 1040-SR for older adults served by Kushim Financial, the course’s case company.</dd></div>
+            <div><dt>What I built</dt><dd>An SSN gate that accepts only 900-series test numbers and stores the last four digits; PII masking; a prompt-injection scan for uploaded documents; and the Review / Audit agent. I also set up the repository and CI and merged every branch into one system.</dd></div>
+            <div><dt>Key decision</dt><dd>Review doesn’t trust other agents’ totals. It recomputes each line from the source records and sends failures back to the agent at fault. A third failed review goes to a person.</dd></div>
+            <div><dt>Team result</dt><dd>Nine named human-in-the-loop conditions and 264 offline tests.</dd></div>
+            <div><dt>Limits</dt><dd>No encryption at rest and no dashboard login (it runs only on the local machine). Review uses the same tax-math tools as Computation, so its independence comes from recomputing against source documents.</dd></div>
           </dl>
         </details>
       </article>

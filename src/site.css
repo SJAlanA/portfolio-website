@@ -312,7 +312,8 @@ b { font-weight: 620; }
 .shot__link:hover img { transform: scale(1.015); }
 .shot--light .shot__link { background: #fff; }
 .shot--light .shot__link img { object-position: top left; }
-.case:first-child .shot__link img { object-fit: contain; object-position: center; }
+.shot--graph .shot__link { background: #0E1116; }
+.shot--graph .shot__link img { object-fit: contain; object-position: center; }
 .shot figcaption { margin-top: 0.5rem; font-size: 0.8rem; }
 
 /* Enlarge badge on clickable images: always visible, stronger on hover and focus. */
