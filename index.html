@@ -3,11 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>document.documentElement.className = 'js';</script>
+<meta name="theme-color" content="#0D0C0A">
+<script>
+  // Runs before first paint: saved choice, else system preference, else dark.
+  (function (d) {
+    d.className = 'js';
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    d.setAttribute('data-theme', t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'light' ? '#F8F7F3' : '#0D0C0A');
+  })(document.documentElement);
+</script>
 <title>S J Alan Anbu Kulandainathan | Technical program and product management</title>
 <meta name="description" content="Automotive cybersecurity engineer (Tata Elxsi, for Jaguar Land Rover and Marelli) moving into technical program and product management. Cornell M.Eng. in Engineering Management, expected May 2027. Available full-time from mid-2027.">
 <meta name="author" content="S J Alan Anbu Kulandainathan">
-<meta name="theme-color" content="#0D0C0A">
 <link rel="canonical" href="https://sjalana.github.io/portfolio-website/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="S J Alan Anbu Kulandainathan">
@@ -38,6 +51,11 @@
   <div class="masthead__bar">
     <a class="masthead__mark" href="#top" aria-label="SJA, back to top">SJA</a>
     <p class="masthead__name">S J Alan Anbu Kulandainathan</p>
+    <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+      <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></svg>
+      <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A7.75 7.75 0 0 1 9.4 4.5a7.75 7.75 0 1 0 10.1 10.1Z"/></svg>
+      <span class="theme-toggle__tip" aria-hidden="true">Switch to light theme</span>
+    </button>
     <a class="masthead__resume" href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
     <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
   </div>

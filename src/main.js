@@ -3,6 +3,59 @@
 
 const wide = window.matchMedia('(min-width: 1100px)');
 
+/* ----------------------------------------------------------- theme -- */
+// The head script has already set data-theme before paint. Here: the toggle,
+// saving an explicit choice, and following the system until there is one.
+const root = document.documentElement;
+const toggle = document.querySelector('.theme-toggle');
+const tip = toggle.querySelector('.theme-toggle__tip');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const THEME_COLOR = { dark: '#0D0C0A', light: '#F8F7F3' };
+const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function readTheme() {
+  try {
+    const t = localStorage.getItem('theme');
+    return t === 'light' || t === 'dark' ? t : null;
+  } catch { return null; }
+}
+function saveTheme(t) {
+  try { localStorage.setItem('theme', t); } catch { /* storage blocked: choice lasts this visit */ }
+}
+let chosen = readTheme();
+let animTimer;
+
+function applyTheme(theme, animate) {
+  if (animate && !reduceMotion.matches) {
+    root.classList.add('theme-anim');
+    clearTimeout(animTimer);
+    animTimer = setTimeout(() => root.classList.remove('theme-anim'), 260);
+  }
+  root.dataset.theme = theme;
+  if (themeMeta) themeMeta.content = THEME_COLOR[theme];
+  const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
+  toggle.setAttribute('aria-label', label);
+  tip.textContent = label;
+}
+applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark', false);
+
+toggle.addEventListener('click', () => {
+  chosen = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  saveTheme(chosen);
+  applyTheme(chosen, true);
+});
+systemLight.addEventListener('change', (ev) => {
+  if (!chosen) applyTheme(ev.matches ? 'light' : 'dark', true);
+});
+// Keep other open tabs in step.
+window.addEventListener('storage', (ev) => {
+  if (ev.key === 'theme' && (ev.newValue === 'light' || ev.newValue === 'dark')) {
+    chosen = ev.newValue;
+    applyTheme(chosen, true);
+  }
+});
+
 /* ------------------------------------------------------------ menu -- */
 const masthead = document.getElementById('masthead');
 const menuBtn = masthead.querySelector('.masthead__menu');
