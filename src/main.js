@@ -68,10 +68,14 @@ window.addEventListener('hashchange', revealTarget);
 revealTarget();
 
 /* ------------------------------------------------------------- print -- */
-const more = document.getElementById('more-projects');
-let wasOpen = false;
-window.addEventListener('beforeprint', () => { wasOpen = more.open; more.open = true; });
-window.addEventListener('afterprint', () => { more.open = wasOpen; });
+// Print everything: open every disclosure, then put each back as it was.
+const disclosures = [...document.querySelectorAll('main details')];
+let wasOpen = [];
+window.addEventListener('beforeprint', () => {
+  wasOpen = disclosures.map((d) => d.open);
+  disclosures.forEach((d) => { d.open = true; });
+});
+window.addEventListener('afterprint', () => { disclosures.forEach((d, i) => { d.open = wasOpen[i]; }); });
 
 /* -------------------------------------------------------------- form -- */
 // Posts to Web3Forms. Reports the real outcome, keeps the message on any
