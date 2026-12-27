@@ -200,7 +200,7 @@ export function buildEcu() {
   }
   const seg = (v, a, b) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   // lid 0..1 lifts the cover away, mark 0..1 frames the firmware chips
-  return { root, set(lid, mark) {
+  return { root, parts: P, set(lid, mark) {
     P.cover.position.y = seg(lid, 0, 1) * 7; P.gasket.position.y = seg(lid, 0.05, 1) * 6; P.cover.visible = P.gasket.visible = lid < 0.98;
     P.memory.position.y = mark * 0.34; M.mark.opacity = mark; M.mark.visible = mark > 0.01;
   } };

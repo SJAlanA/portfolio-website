@@ -1,6 +1,6 @@
 // One canvas, one car, posed in page pixels so the layout decides where it sits.
 import { Group, Vector3, Quaternion, Matrix4, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, DirectionalLight, Euler } from 'three';
-import { buildCar } from './car.js'; import { buildEcu } from './ecu.js'; import { studio } from './studio.js';
+import { buildCar } from './car.js'; import { buildEcu } from './ecu.js'; import { studio } from './studio.js'; import { fuse } from './merge.js';
 const LEN = 4.7, ECU_W = 10, FOV = 22, DIST = 40;
 export function createUnit(cv, { mobile = false } = {}) {
   const { renderer, scene, cam, key, floor } = studio(cv, { mobile });
@@ -8,6 +8,7 @@ export function createUnit(cv, { mobile = false } = {}) {
   const rim = new DirectionalLight(0xffffff, 1.6); scene.add(key.target, rim, rim.target);
   const ecu = buildEcu(), seat = new Group(), car = buildCar({ paint: 'black', mobile, ecu: seat });
   const root = new Group(), inner = new Group(); root.add(inner); inner.add(car.root); scene.add(root, ecu.root); inner.add(floor); ecu.root.matrixAutoUpdate = false;
+  fuse(car.root, [...Object.values(car.parts), ...car.wheels, seat]); fuse(ecu.root, Object.values(ecu.parts));
   const g = document.createElement('canvas'); g.width = g.height = 256; { const x = g.getContext('2d'), r = x.createRadialGradient(128, 128, 10, 128, 128, 127); r.addColorStop(0, 'rgba(4,16,12,.75)'); r.addColorStop(0.6, 'rgba(4,16,12,.42)'); r.addColorStop(1, 'rgba(4,16,12,0)'); x.fillStyle = r; x.fillRect(0, 0, 256, 256); }
   const soft = (w, d, y, to) => { const m = new Mesh(new PlaneGeometry(w, d), new MeshBasicMaterial({ map: new CanvasTexture(g), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = -1; to.add(m); return m; };
   const shade = soft(5.7, 2.9, 0.004, inner), ecuShade = soft(15, 12, -1.05, ecu.root);
@@ -30,5 +31,7 @@ export function createUnit(cv, { mobile = false } = {}) {
   }
   const at = { body: [1.55, 0.88, -0.5], ai: [-1.3, 0.8, 0.2], wiring: [2.12, 0.62, -0.65], chassis: [-1.34, 0.34, 0.9] }, v = new Vector3();
   function anchor(n) { if (n === 'security') v.set(4.6, 0.7, -3.2).applyMatrix4(ecu.root.matrix); else { v.fromArray(at[n]); car.parts[n].updateWorldMatrix(true, false); v.applyMatrix4(car.parts[n].matrixWorld); } v.project(cam); return [(v.x + 1) / 2 * vw, (1 - v.y) / 2 * vh]; }
-  return { pose, anchor, renderer, render: () => renderer.render(scene, cam), resize(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); k = (2 * DIST * Math.tan(FOV * Math.PI / 360)) / h; } };
+  // Build every shader and upload every shape now, not in the middle of a scroll.
+  async function warm() { const all = { cx: vw / 2, cy: vh / 2, size: vw * 0.5, rx: 0.3, ry: -0.9, power: 1, shadow: 1, roll: 0, car: 1, ex2: vw / 2, ey2: vh / 2, es: vw * 0.4, hold: 0 }; pose({ ...all, ex: 1, foc: 1, lid: 0.5, mark: 1 }); floor.visible = shade.visible = true; await renderer.compileAsync(scene, cam); renderer.render(scene, cam); }
+  return { warm, pose, anchor, renderer, render: () => renderer.render(scene, cam), resize(w, h, dpr) { vw = w; vh = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); k = (2 * DIST * Math.tan(FOV * Math.PI / 360)) / h; } };
 }

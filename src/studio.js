@@ -2,7 +2,7 @@
 import { WebGLRenderer, Scene, PerspectiveCamera, Mesh, BoxGeometry, PlaneGeometry, MeshBasicMaterial, BackSide, PMREMGenerator, DirectionalLight, NeutralToneMapping, PCFShadowMap, Color, ShadowMaterial } from 'three';
 export function studio(cv, { mobile = false } = {}) {
   const renderer = new WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-  renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.0; renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap; renderer.setClearColor(0, 0);
+  renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 1.0; renderer.shadowMap.enabled = !mobile; renderer.shadowMap.type = PCFShadowMap; renderer.setClearColor(0, 0);
   const env = new Scene(), box = (w, h, x, y, z, i, tx = 0, ty = 0, tz = 0) => { const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(i, i, i), side: 2 })); m.position.set(x, y, z); m.lookAt(tx, ty, tz); env.add(m); };
   env.add(new Mesh(new BoxGeometry(40, 40, 40), new MeshBasicMaterial({ color: 0x6d7774, side: BackSide }))); box(40, 40, 0, -8, 0, 0.16, 0, 0, 0);
   box(16, 3.2, 0, 11, 0, 9); box(18, 2.2, 0, 6, 12, 5); box(18, 1.6, 0, 6, -12, 4.5); box(9, 3, 14, 3, 3, 3.2); box(9, 3, -14, 3, 3, 2.6); box(3, 5, 13, 4, 5, 4); box(3, 5, -13, 5, -4, 3.5);

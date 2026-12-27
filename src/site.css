@@ -32,7 +32,7 @@ dl, dd, ul, ol, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
 .slot__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .slot--hero .slot__still { inset: auto; left: -10%; top: -40%; width: 120%; height: auto; max-width: none; }
 .js:not(.no-3d) .slot--hero .slot__still { visibility: hidden; }
-.has-unit .slot__still { visibility: hidden; }
+.has-unit .slot__still { visibility: hidden; } .js:not(.no-3d) .slot__ecu { visibility: hidden; }
 
 /* ---- navigation: the unit's plates ---- */
 .stack { position: fixed; right: 1.6rem; top: 50%; translate: 0 -50%; z-index: 60; --line: var(--deep); --fill: var(--white); }
@@ -177,6 +177,7 @@ dl, dd, ul, ol, figure { margin: 0; padding: 0; } ul, ol { list-style: none; }
   .hero__panel { position: relative; inset: 0; height: 31rem; margin-top: 5.2rem; } .hero__tower { left: 64%; top: 7%; width: 7.6rem; } .hero__alan { left: 47%; bottom: 0; height: 27.5rem; } .slot--hero { left: var(--sc-gutter); bottom: 31rem; width: 12.5rem; }
   .slot--inside { inset: 15% 4% 33%; } .inside__title { top: 5%; width: auto; right: var(--sc-gutter); font-size: 1.6rem; } .leaders { display: none; }
   .parts li { inset: auto var(--sc-gutter) 6.4rem !important; width: auto; min-height: 8.2rem; } .inside__note { display: none; }
+  .js .slot__ecu { visibility: visible !important; }
   .exp { padding-top: 3rem; } .exp__grid { display: block; padding: 0; } .slot--exp { position: relative; top: 0; height: 19rem; margin-bottom: 1.5rem; } .earlier dl > div { grid-template-columns: 1fr; gap: .1rem; }
   .sheet { position: relative; top: 0; min-height: 0; margin-top: -1.5rem; } .sheet__in, .sheet--trail .sheet__in, .sheet--silver .sheet__in { grid-template-columns: minmax(0, 1fr); padding: 3.2rem var(--sc-gutter) 5rem; gap: 2.6rem; } .sheet--trail .sheet__copy, .sheet--silver .sheet__copy { order: -1; } .facts > div { grid-template-columns: 5.6rem 1fr; gap: .8rem; }
   .radar .shot { width: 94%; } .lanes { width: 80%; bottom: -2.4rem; } .trail .shot { width: 100%; } .buffer { width: 96%; bottom: -3.2rem; } .sheet--trail .sheet__in { padding-bottom: 6.5rem; } .buffer i { font-size: .68rem; }

@@ -124,7 +124,7 @@ function paint(cabinFlag, U) {
 }
 
 export function buildCar({ paint: pn = 'white', mobile = false, ecu = null } = {}) {
-  N = mobile ? 92 : 132; XS = steps(mobile ? 150 : 230);
+  N = mobile ? 64 : 132; XS = steps(mobile ? 104 : 230);
   const U = { stripe: { value: new Color(PAINTS[pn][1]) } }, bodyM = paint(0, U), cabM = paint(1, U);
   const M = {
     chrome: new MeshStandardMaterial({ color: 0xe8ecec, metalness: 1, roughness: 0.09 }), alu: new MeshStandardMaterial({ color: 0xaab2b4, metalness: 0.9, roughness: 0.38 }), steel: new MeshStandardMaterial({ color: 0x545c5d, metalness: 0.85, roughness: 0.45 }),
