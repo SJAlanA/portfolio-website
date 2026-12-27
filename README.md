@@ -1,6 +1,6 @@
 # S J Alan Anbu Kulandainathan — Portfolio
 
-A one-page portfolio for technical program management and engineering roles: experience, selected projects, leadership, education and contact, with a numbered section list for navigation.
+A one-page portfolio for technical program management and engineering roles: experience, selected projects, leadership, education and contact. A 3D car comes apart to show the parts of the work.
 
 **Live:** https://sjalana.github.io/portfolio-website/
 
@@ -13,13 +13,15 @@ npm run build     # production build into dist/
 npm run preview   # serve the production build at /portfolio-website/
 ```
 
-Plain HTML, CSS and JS on [Vite](https://vite.dev), with no runtime dependencies.
+Plain HTML, CSS and JS on [Vite](https://vite.dev). The only runtime dependency is [three.js](https://threejs.org), loaded after the page for the 3D car.
 
-- `index.html`: all content. Old links (`#ch1` to `#ch4`, `#title`) still land on the matching section.
-- `src/site.css`: all styles, including print.
-- `src/main.js`: the mobile menu, the current-section marker, links into "More projects", print, and the contact form (Web3Forms).
-- `src/assets/img/`: cropped photos in AVIF, WebP and JPEG at two widths each.
-- `public/`: favicon, touch icon and the 1200 × 630 social preview (`og-image.jpg`).
+- `index.html`: all content. Links from the previous site (`#ch1` to `#ch4`, `#title`) still land on the matching section.
+- `src/site.css`: all styles, including print, phone and reduced motion.
+- `src/page.js`: scrolling, navigation, project graphics and the contact form (Web3Forms).
+- `src/car.js`, `src/ecu.js`: the car and its computer, modelled in code. `src/scene.js` poses them, `src/studio.js` lights them.
+- `src/scrollcraft.css`, `src/scrollcraft.js`: the scroll engine.
+- `public/assets/`: photos, screenshots, fonts, and still images of the car for when 3D can't run.
+- `public/`: résumé, icons and the 1200 × 630 social preview (`og-image.jpg`).
 
 ## Deployment
 

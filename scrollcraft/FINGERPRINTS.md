@@ -29,6 +29,7 @@ changes only grammar and world will fail it.
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
 | the-list (S J Alan Anbu Kulandainathan portfolio, Nov 2026) | Chaptered editorial | Folio in the margin that IS a recruiter's checklist; clickable chapter index; phone: bottom chip that opens it | Typographic title page in three planes (outlined year behind, name, yellow list card in front) and the card docks into the margin | title(parallax+dock) > flow > pin(cut, peak, 3.6) > flow+count(yellow) > flow+reveal > pan(3.4) > colophon flow; 7 acts, ~15.1vh desktop | Colophon: last list item struck, email as running text, inline form, portrait plate, toolkit in small type | A checklist in the margin crossed off by scroll, one stroke per chapter; Chapter Two's title card is sliced on a diagonal and split | Low-key cinematic stills + monochrome real portrait; off-black / bone / one yellow, hard cuts to yellow | 4500 |
+| the-unit (S J Alan Anbu Kulandainathan portfolio, Dec 2026) | Teardown (new): one physical object organises the page | The object's own plates as a margin stack, one per section; phone: bottom bar that opens it | Four photo and 3D (car) planes: orange panel, McGraw Tower, cut-out portrait, live car in front | flow hero > pin(teardown, peak, 3.3) > flow+sticky part > 5 stacked sheets > flow > pin(150 dots, 2.0) > flow photo > flow > sticky reassembly; ~18.6vh desktop | The car reassembles and its headlights come on beside the email and a form | A real-time 3D muscle car that travels between sections, comes apart into career layers and goes back together | Board green, harness orange, cool pale; own photos, no generated images | 4501 |
 
 *(empty: your first build has nothing to clear, so build whatever the interview
 points at. From the second onwards, this table is the constraint.)*
@@ -45,6 +46,7 @@ as a constraint, so writing them down is the whole point.
 - Chaptered editorial grammar with a checklist folio (the-list).
 - Signature: scroll-driven strike-through checklist; diagonal title-card slice as the peak.
 - Close: colophon with the final strike.
+- Teardown grammar, plate-stack navigation, exploded 3D object as the peak, reassembly as the close (the-unit). Shares no dimension with the-list.
 
 ---
 

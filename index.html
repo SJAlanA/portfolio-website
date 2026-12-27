@@ -3,21 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0D0C0A">
-<script>
-  // Runs before first paint: saved choice, else system preference, else dark.
-  (function (d) {
-    d.className = 'js';
-    var t = null;
-    try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    }
-    d.setAttribute('data-theme', t);
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#F8F7F3' : '#0D0C0A');
-  })(document.documentElement);
-</script>
+<meta name="theme-color" content="#EDF1EC">
+<script>document.documentElement.className = 'js';</script>
 <title>S J Alan Anbu Kulandainathan | Technical program and product management</title>
 <meta name="description" content="Automotive cybersecurity engineer (Tata Elxsi, for Jaguar Land Rover and Marelli) moving into technical program and product management. Cornell M.Eng. in Engineering Management, expected May 2027. Available full-time from mid-2027.">
 <meta name="author" content="S J Alan Anbu Kulandainathan">
@@ -30,7 +17,7 @@
 <meta property="og:image" content="https://sjalana.github.io/portfolio-website/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="S J Alan Anbu Kulandainathan at Cornell, beside the words: automotive cybersecurity engineer moving into technical program and product management.">
+<meta property="og:image:alt" content="S J Alan Anbu Kulandainathan beside McGraw Tower and the words: automotive cybersecurity engineer moving into technical program and product management.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="S J Alan Anbu Kulandainathan | Technical program and product management">
 <meta name="twitter:description" content="Automotive cybersecurity engineer moving into technical program and product management. Cornell M.Eng. in Engineering Management, expected May 2027.">
@@ -38,488 +25,317 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400..650&display=swap">
-<link rel="stylesheet" href="./src/site.css">
+<link rel="preload" href="/assets/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/scrollcraft.css">
+<link rel="stylesheet" href="/src/site.css">
 </head>
 <body>
-
 <a class="skip" href="#main">Skip to main content</a>
 
-<header class="masthead" id="masthead">
-  <div class="masthead__bar">
-    <a class="masthead__mark" href="#top" aria-label="SJA, back to top">SJA</a>
-    <p class="masthead__name">S J Alan Anbu Kulandainathan</p>
-    <button class="theme-toggle" type="button" aria-label="Switch to light theme">
-      <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.75v2M12 19.25v2M2.75 12h2M19.25 12h2M5.46 5.46l1.41 1.41M17.13 17.13l1.41 1.41M5.46 18.54l1.41-1.41M17.13 6.87l1.41-1.41"/></svg>
-      <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.6A7.75 7.75 0 0 1 9.4 4.5a7.75 7.75 0 1 0 10.1 10.1Z"/></svg>
-      <span class="theme-toggle__tip" aria-hidden="true">Switch to light theme</span>
-    </button>
-    <a class="masthead__resume" href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="visually-hidden"> (PDF, opens in a new tab)</span></a>
-    <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<!-- The car's layers are the navigation. One plate per section. -->
+<nav class="stack" id="stack" aria-label="Sections">
+  <ol>
+    <li><a href="#top"><i aria-hidden="true"></i><span>Intro</span></a></li>
+    <li><a href="#inside"><i aria-hidden="true"></i><span>Overview</span></a></li>
+    <li><a href="#experience"><i aria-hidden="true"></i><span>Experience</span></a></li>
+    <li><a href="#work"><i aria-hidden="true"></i><span>Projects</span></a></li>
+    <li><a href="#people"><i aria-hidden="true"></i><span>Leadership</span></a></li>
+    <li><a href="#education"><i aria-hidden="true"></i><span>Education and skills</span></a></li>
+    <li><a href="#contact"><i aria-hidden="true"></i><span>Contact</span></a></li>
+  </ol>
+</nav>
+<div class="actions" role="region" aria-label="Résumé and email">
+  <button class="actions__menu" type="button" aria-expanded="false" aria-controls="stack">Sections</button>
+  <a class="actions__cv" href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="vh"> (PDF, opens in a new tab)</span></a>
+  <a class="actions__mail" href="mailto:sa2525@cornell.edu">Email me</a>
+</div>
+
+<canvas id="unit" aria-hidden="true"></canvas>
+<svg class="leaders" aria-hidden="true"></svg>
+
+<main id="main">
+
+<!-- 1 · RECOGNITION -->
+<section class="hero" id="top" data-tone="orange" data-sc-act="flow" data-nav="top">
+  <div class="hero__panel" aria-hidden="true">
+    <img class="hero__tower" src="/assets/tower.webp" width="340" height="2900" alt="">
   </div>
-  <nav class="nav" id="site-nav" aria-label="Sections">
-    <ol class="nav__list">
-      <li><a href="#experience"><span class="nav__n" aria-hidden="true">01</span>Experience</a></li>
-      <li><a href="#projects"><span class="nav__n" aria-hidden="true">02</span>Projects</a></li>
-      <li><a href="#leadership"><span class="nav__n" aria-hidden="true">03</span>Leadership</a></li>
-      <li><a href="#education"><span class="nav__n" aria-hidden="true">04</span>Education</a></li>
-      <li><a href="#skills"><span class="nav__n" aria-hidden="true">05</span>Skills</a></li>
-      <li><a href="#contact"><span class="nav__n" aria-hidden="true">06</span>Contact</a></li>
-    </ol>
-    <p class="nav__actions">
-      <a href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF)<span class="visually-hidden">, opens in a new tab</span></a>
-      <a href="mailto:sa2525@cornell.edu">Email me</a>
-    </p>
-  </nav>
-</header>
+  <img class="hero__alan" src="/assets/alan-3.webp" srcset="/assets/alan-3-s.webp 480w, /assets/alan-3.webp 960w" sizes="(max-width: 980px) 300px, 34vw" width="960" height="1501" alt="Alan, smiling in a black leather jacket and scarf, in front of an orange graphic of Cornell’s McGraw Tower.">
+  <div class="slot slot--hero" data-slot="hero"><img class="slot__still" src="/assets/car-closed.webp" alt="" width="960" height="340"></div>
+  <div class="hero__copy">
+    <h1>S J Alan Anbu <span>Kulandainathan</span></h1>
+    <p class="hero__role">Automotive cybersecurity engineer moving into technical program and product management.</p>
+    <p class="hero__facts">Cornell M.Eng., Engineering Management, May 2027. Available full-time from mid-2027, open to relocation.</p>
+    <p class="hero__cta"><a class="btn btn--solid" href="mailto:sa2525@cornell.edu">Email me</a> <a class="btn" href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">Résumé<span class="vh"> (PDF, opens in a new tab)</span></a> <a class="btn btn--text" href="https://www.linkedin.com/in/sahaijordialan" target="_blank" rel="noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a></p>
+  </div>
+</section>
 
-<main id="main" tabindex="-1">
+<!-- 2 · WONDER, the peak -->
+<section class="inside" id="inside" data-sc-act="pin" data-sc-span="3.3" data-nav="inside" data-tone="dark">
+  <div class="inside__stage" data-sc-stage>
+    <div class="slot slot--inside" data-slot="inside"><img class="slot__still" src="/assets/car-open.webp" alt="" width="1200" height="1200" loading="lazy"></div>
+    <h2 class="inside__title">I tested the computers inside cars. Here’s a car, taken apart to show what I do.</h2>
+    <ul class="parts">
+      <li data-part="body"><a href="#people"><b>Leadership</b><span>The body holds it all together. I coordinated 150+ students across 14+ projects.</span></a></li>
+      <li data-part="ai"><a href="#work"><b>AI systems</b><span>The driver-assist computer. Agent systems that leave the decision to a person.</span></a></li>
+      <li data-part="security"><a href="#experience"><b>Automotive security</b><span>The computer I tested for a living. 18 months validating units for Jaguar Land Rover and Marelli.</span></a></li>
+      <li data-part="wiring"><a href="#trail-race"><b>Program management</b><span>The wiring. Teams, risks and release gates, all connected on one plan.</span></a></li>
+      <li data-part="chassis"><a href="#education"><b>Engineering</b><span>The chassis. An electronics degree, then Cornell.</span></a></li>
+    </ul>
+    <p class="inside__note">Generic models, not a client’s car or parts.</p>
+  </div>
+</section>
 
-  <!-- Opening. Old links to #title still land here. -->
-  <section class="intro" id="top" aria-labelledby="name">
-    <span class="alias" id="title"></span>
-    <div class="intro__text">
-      <h1 class="disp intro__name" id="name"><span>S J Alan Anbu</span> <span>Kulandainathan</span></h1>
-      <p class="intro__role">Automotive cybersecurity engineer moving into technical program and product management</p>
-      <p class="intro__lede">18 months as an automotive cybersecurity engineer at Tata Elxsi, validating production vehicle ECUs for Jaguar Land Rover and Marelli, after a six-month cybersecurity internship there.</p>
-      <ul class="intro__meta">
-        <li>Cornell M.Eng., Engineering Management <span aria-hidden="true">·</span> <span class="nw">Expected May 2027</span></li>
-        <li><span class="nw">Available full-time from mid-2027</span> <span aria-hidden="true">·</span> <span class="nw">Open to relocation</span></li>
-      </ul>
-      <p class="actions">
-        <a class="btn btn--primary" href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">View résumé (PDF)<span class="visually-hidden">, opens in a new tab</span></a>
-        <a class="btn" href="mailto:sa2525@cornell.edu">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/sahaijordialan" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden">, opens in a new tab</span></a>
-      </p>
-      <p class="intro__jump">Go to <a href="#experience">experience</a> or <a href="#projects">projects</a></p>
-    </div>
-    <figure class="intro__photo">
-      <picture>
-        <source media="(max-width: 759px)" type="image/avif" srcset="./src/assets/img/portrait-wide-600.avif 600w, ./src/assets/img/portrait-wide-840.avif 840w" sizes="92vw">
-        <source media="(max-width: 759px)" type="image/webp" srcset="./src/assets/img/portrait-wide-600.webp 600w, ./src/assets/img/portrait-wide-840.webp 840w" sizes="92vw">
-        <source media="(max-width: 759px)" srcset="./src/assets/img/portrait-wide-600.jpg 600w, ./src/assets/img/portrait-wide-840.jpg 840w" sizes="92vw">
-        <source type="image/avif" srcset="./src/assets/img/portrait-480.avif 480w, ./src/assets/img/portrait-640.avif 640w" sizes="(min-width: 1100px) 22vw, 34vw">
-        <source type="image/webp" srcset="./src/assets/img/portrait-480.webp 480w, ./src/assets/img/portrait-640.webp 640w" sizes="(min-width: 1100px) 22vw, 34vw">
-        <img src="./src/assets/img/portrait-640.jpg" srcset="./src/assets/img/portrait-480.jpg 480w, ./src/assets/img/portrait-640.jpg 640w" sizes="(min-width: 1100px) 22vw, 34vw" width="640" height="800" alt="Alan in a suit and tie on Cornell’s campus, with McGraw Tower behind him." fetchpriority="high" decoding="async">
-      </picture>
-      <figcaption>Cornell University, Ithaca</figcaption>
-    </figure>
-
-    <div class="impact" role="group" aria-labelledby="impact-h">
-      <h2 class="visually-hidden" id="impact-h">Impact at a glance</h2>
-      <div class="impact__group">
-        <p class="impact__src">Tata Elxsi <span aria-hidden="true">·</span> Diagnostic workflow automation</p>
-        <ul class="impact__row">
-          <li><span class="impact__fig">87.5%</span><span class="impact__label">less manual test time per engineer (4&nbsp;h to 30&nbsp;min)</span></li>
-          <li><span class="impact__fig">~17&nbsp;h</span><span class="impact__label">engineer-hours saved per firmware drop across a five&#8209;person team</span></li>
-        </ul>
-      </div>
-      <div class="impact__group">
-        <p class="impact__src">CEG Tech Forum <span aria-hidden="true">·</span> Projects Student Director</p>
-        <ul class="impact__row">
-          <li><span class="impact__fig">150+</span><span class="impact__label">students coordinated</span></li>
-          <li><span class="impact__fig">14+</span><span class="impact__label">concurrent engineering projects</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 01 EXPERIENCE. Old links to #ch2 and #ch2-work land here. -->
-  <section class="section" id="experience" aria-labelledby="experience-h">
-    <span class="alias" id="ch2"></span><span class="alias" id="ch2-work"></span>
-    <header class="section__head">
-      <p class="section__n" aria-hidden="true">01</p>
-      <h2 class="disp section__title" id="experience-h">Experience</h2>
-    </header>
-
-    <article class="role" aria-labelledby="role-elxsi">
-      <header class="role__head">
-        <h3 id="role-elxsi">Automotive Cybersecurity Engineer, Tata Elxsi</h3>
-        <p class="role__meta"><span>Dec 2024 – May 2026</span><span>Chennai and Bengaluru</span><span>Clients: Jaguar Land Rover, Marelli</span></p>
-        <p class="role__summary">Security validation for infotainment and telematics ECUs, the embedded computers that run vehicle features, on two vehicle programs.</p>
+<!-- 3 · TRUST -->
+<section class="exp" id="experience" data-sc-act="flow" data-nav="experience">
+  <div class="exp__grid">
+    <div class="exp__aside"><div class="slot slot--exp" data-slot="exp"></div></div>
+    <div class="exp__body">
+      <header data-sc-in>
+        <h2>Automotive cybersecurity engineer, Tata Elxsi</h2>
+        <p class="meta">Dec 2024 to May 2026. Chennai and Bengaluru. Clients: Jaguar Land Rover and Marelli.</p>
+        <p>Security validation for infotainment and telematics ECUs, the embedded computers that run vehicle features, on two vehicle programs.</p>
       </header>
-      <ul class="wins">
-        <li>
-          <h4>Automated the diagnostic test workflow</h4>
-          <p>Scripted ECU diagnostic and UDS tests in Python, cutting each engineer’s manual test cycle from 4 hours to 30 minutes.</p>
-          <p class="tools">Python · UDS · CAN</p>
-        </li>
-        <li>
-          <h4>Security findings that changed the design</h4>
-          <p>Led penetration testing and firmware analysis on production Jaguar Land Rover ECU builds. Two of the 5+ findings I reported drove design changes before release sign-off.</p>
-          <p class="tools">Penetration testing · firmware analysis</p>
-        </li>
-        <li>
-          <h4>Unified release reporting across three teams</h4>
-          <p>Owned validation planning and ran working sessions with Marelli engineering, our test team and client leads, reporting test coverage and open defects against each release gate in a single view.</p>
-          <p class="tools">IBM DOORS · Jira</p>
-        </li>
-        <li>
-          <h4>Cut onboarding time from six weeks to two</h4>
-          <p>Onboarded and mentored three interns and new engineers.</p>
-        </li>
-      </ul>
-    </article>
-
-    <div class="earlier">
-      <h3 class="earlier__title">Previous experience</h3>
-      <ol class="timeline">
-        <li><span class="when">Jul – Nov 2024</span><span><b>Automotive domain training program</b>, Tata Elxsi</span></li>
-        <li><span class="when">Jan – Jun 2024</span><span><b>Cybersecurity Intern</b>, Tata Elxsi. Built two Python and C test-bench tools that removed 25+ hours of manual work a month.</span></li>
-        <li><span class="when">Jul – Aug 2022</span><span><b>Project Intern</b>, CSIR-CEERI. Driver-monitoring research.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 02 PROJECTS. Old links to #ch4 land here. -->
-  <section class="section" id="projects" aria-labelledby="projects-h">
-    <span class="alias" id="ch4"></span>
-    <header class="section__head">
-      <p class="section__n" aria-hidden="true">02</p>
-      <h2 class="disp section__title" id="projects-h">Projects</h2>
-    </header>
-
-    <div class="cases">
-      <!-- Risk Radar -->
-      <article class="case" id="project-risk-radar" aria-labelledby="radar-h">
-        <figure class="shot shot--top">
-          <a class="shot__link" href="risk-radar-review-queue.png" target="_blank" rel="noopener">
-            <picture>
-              <source type="image/avif" srcset="./src/assets/img/radar-queue-760.avif 760w, ./src/assets/img/radar-queue-1184.avif 1184w" sizes="(min-width: 900px) 40vw, 92vw">
-              <source type="image/webp" srcset="./src/assets/img/radar-queue-760.webp 760w, ./src/assets/img/radar-queue-1184.webp 1184w" sizes="(min-width: 900px) 40vw, 92vw">
-              <img src="./src/assets/img/radar-queue-760.png" width="760" height="700" alt="Risk Radar’s review queue: a possible sanctions match for a fictional supplier waits for an analyst, who can approve, dismiss or stop the day. The system never declares a match itself." loading="lazy" decoding="async">
-            </picture>
-            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size screenshot in a new tab</span>
-          </a>
-          <figcaption>The review queue I owned, from the repository. Fictional company data.</figcaption>
-        </figure>
-        <p class="case__kind">AI system <span aria-hidden="true">·</span> Cornell, Fall 2026</p>
-        <h3 id="radar-h">Risk Radar</h3>
-        <p class="case__sum">Six AI agents replay 60 days of public news, regulatory, sanctions and weather data to flag supplier risk early. People make every decision.</p>
-        <dl class="case__facts">
-          <div><dt>My contribution</dt><dd>The Review agent, guardrails and the evaluation harness</dd></div>
-          <div><dt>Outcome</dt><dd>Team result: early warning on 2 of 6 planted disruptions, 24 days ahead on average; the baseline caught none</dd></div>
+      <div class="cut" id="cut">
+        <h3>I automated the diagnostic workflow</h3>
+        <p class="cut__now"><strong id="cut-n">30 min</strong> <span>of manual testing per engineer, per cycle. It used to take 4 hours.</span></p>
+        <div class="cut__bar" role="img" aria-label="Manual test time per cycle fell from 4 hours to 30 minutes."><i></i></div>
+        <div class="cut__scale" aria-hidden="true"><span>0</span><span>1 h</span><span>2 h</span><span>3 h</span><span>4 h</span></div>
+        <p>I scripted the ECU diagnostic and UDS tests in Python. That saved about 17 engineer-hours per firmware drop across a five-person team.</p>
+      </div>
+      <div class="entry" data-sc-in>
+        <h3>My findings changed the design</h3>
+        <p>I led penetration testing and firmware analysis on production Jaguar Land Rover builds. Two of the 5+ findings I reported drove design changes before release sign-off.</p>
+      </div>
+      <div class="entry" data-sc-in>
+        <h3>Three teams, one release view</h3>
+        <p>I owned validation planning and ran working sessions with Marelli engineering, our test team and client leads. Coverage and open defects were reported against each release gate in a single view, using IBM DOORS and Jira.</p>
+      </div>
+      <div class="entry" data-sc-in>
+        <h3>Onboarding went from six weeks to two</h3>
+        <p>I onboarded and mentored three interns and new engineers.</p>
+      </div>
+      <div class="earlier" data-sc-in>
+        <h3>Before that</h3>
+        <dl>
+          <div><dt>Jul to Nov 2024</dt><dd>Automotive domain training program, Tata Elxsi</dd></div>
+          <div><dt>Jan to Jun 2024</dt><dd>Cybersecurity intern, Tata Elxsi. Two Python and C test-bench tools removed 25+ hours of manual work a month.</dd></div>
+          <div><dt>Jul to Aug 2022</dt><dd>Project intern, CSIR-CEERI. Driver-monitoring research.</dd></div>
         </dl>
-        <p class="case__meta"><span class="case__tech">LangGraph · Python · Claude API</span> <a href="https://github.com/SJAlanA/riskradar" target="_blank" rel="noopener">Repository<span class="visually-hidden"> for Risk Radar on GitHub, opens in a new tab</span></a></p>
-        <details class="study">
-          <summary>View case study<span class="visually-hidden">: Risk Radar</span></summary>
-          <dl class="study__body">
-            <div><dt>Context</dt><dd>Final project for ENMGT 5405, six-person team. The agents replay a frozen archive of GDELT news, Federal Register notices, OFAC sanctions and weather against a fictional manufacturer and its 20 suppliers.</dd></div>
-            <div><dt>What I built</dt><dd>The advice detector and question classifier, the human-review queue, the harness that runs every evaluation, the test plan and demo scenarios. Review recomputes every number from its source record in plain code; Claude can only make the system more cautious.</dd></div>
-            <div><dt>What I caught</dt><dd>A rerun showed early warning jumping to 3 of 6. I traced it to one evaluation leaking a test setting into the next (901 false data conflicts), made the harness reset between runs and reported the accurate result, 2 of 6.</dd></div>
-            <div><dt>Key decision</dt><dd>A Suez Canal stress test only reached “elevated”: the model learned slow drift, not sudden shocks. Retraining days before the deadline would have changed every result, so we dropped the scenario and reported the limit.</dd></div>
-            <div><dt>Limits</dt><dd>My advice rules refused all 47 adversarial questions and none of 34 legitimate ones, but they were tuned on that same set. Review proves a brief matches its sources, not that a notice was read correctly.</dd></div>
-          </dl>
-        </details>
-      </article>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <!-- Trail Race -->
-      <article class="case" id="project-trail-race" aria-labelledby="trail-h">
-        <figure class="shot shot--light">
-          <a class="shot__link" href="trail-race-dashboard.webp" target="_blank" rel="noopener">
-            <picture>
-              <source type="image/avif" srcset="./src/assets/img/trail-dashboard-1200.avif 1200w, ./src/assets/img/trail-dashboard-2000.avif 2000w" sizes="(min-width: 900px) 40vw, 92vw">
-              <source type="image/webp" srcset="./src/assets/img/trail-dashboard-1200.webp 1200w, ./src/assets/img/trail-dashboard-2000.webp 2000w" sizes="(min-width: 900px) 40vw, 92vw">
-              <img src="./src/assets/img/trail-dashboard-1200.png" width="1200" height="1337" alt="The Trail Race project dashboard as last updated on Nov 20, 2026: overall status yellow, 17 of 17 deliverables done, 6 open risks with 2 high priority, then status by area, open actions and the top open risks with owners." loading="lazy" decoding="async">
-            </picture>
-            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size dashboard in a new tab</span>
-          </a>
-          <figcaption>Dashboard as last updated Nov 20, 2026; teammates’ names removed</figcaption>
+<!-- 4 · CURIOSITY: five sheets, five different graphics -->
+<section class="work" id="work" data-nav="work" data-sc-act="flow" aria-labelledby="work-h">
+  <h2 class="work__h" id="work-h">Five projects, up close</h2>
+
+  <article class="sheet sheet--radar" id="risk-radar" data-tone="dark">
+    <div class="sheet__in">
+      <div class="sheet__copy">
+        <h3>Risk Radar</h3>
+        <p class="meta">AI system, Cornell, Fall 2026. Six-person team.</p>
+        <p class="sheet__lede">Six AI agents replay 60 days of public news, sanctions and weather data to flag supplier risk early. People make every decision.</p>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>The Review agent, guardrails and the evaluation harness</dd></div>
+          <div><dt>Team result</dt><dd>Early warning on 2 of 6 planted disruptions, 24 days ahead on average. The baseline caught none.</dd></div>
+        </dl>
+        <details><summary>How it went</summary><div>
+          <p><b>What I caught.</b> A rerun showed early warning jumping to 3 of 6. I traced it to one evaluation leaking a test setting into the next, made the harness reset between runs and reported the accurate result, 2 of 6.</p>
+          <p><b>Key decision.</b> A Suez Canal stress test only reached “elevated”: the model learned slow drift, not sudden shocks. Retraining days before the deadline would have changed every result, so we dropped the scenario and reported the limit.</p>
+          <p><b>Limits.</b> My advice rules refused all 47 adversarial questions and none of 34 legitimate ones, but they were tuned on that same set.</p>
+        </div></details>
+        <p class="sheet__links"><a href="https://github.com/SJAlanA/riskradar" target="_blank" rel="noopener">Repository<span class="vh"> for Risk Radar (opens in a new tab)</span></a> <span>LangGraph, Python, Claude API</span></p>
+      </div>
+      <div class="sheet__art radar">
+        <a class="shot" href="assets/radar-queue-1184.webp" target="_blank" rel="noopener"><img src="/assets/radar-queue-1184.webp" width="1184" height="1090" loading="lazy" alt="The Risk Radar review queue: a possible sanctions match with its evidence, and the choices approve, dismiss or stop."><span class="vh">Open full size in a new tab</span></a>
+        <figure class="lanes">
+          <div role="img" aria-label="Six planted disruptions. Two were flagged early, 24 days ahead on average. Four were not."><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i></div>
+          <figcaption><b>2 of 6</b> flagged early, 24 days ahead on average</figcaption>
         </figure>
-        <p class="case__kind">Program management <span aria-hidden="true">·</span> Cornell, Oct – Nov 2026</p>
-        <h3 id="trail-h">Trail Race</h3>
-        <p class="case__sum">A project plan for a charity trail race, delivered by a seven-person team against a fixed deadline.</p>
-        <dl class="case__facts">
-          <div><dt>My contribution</dt><dd>Project manager: charter, risk register and status dashboard</dd></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="sheet sheet--trail" id="trail-race">
+    <div class="sheet__in">
+      <div class="sheet__art trail">
+        <a class="shot" href="assets/trail-dashboard-2000.webp" target="_blank" rel="noopener"><img src="/assets/trail-dashboard-1200.webp" width="1200" height="1320" loading="lazy" alt="The Trail Race project dashboard: overall status yellow, 17 of 17 deliverables done, status by area and top open risks."><span class="vh">Open full size in a new tab</span></a>
+        <figure class="buffer">
+          <figcaption>The risk I raised: four federal holidays sat on the critical path.</figcaption>
+          <div role="img" aria-label="A five-day race buffer. Four days are taken by federal holidays, leaving one."><i>Holiday</i><i>Holiday</i><i>Holiday</i><i>Holiday</i><i class="left">1 day left</i></div>
+        </figure>
+      </div>
+      <div class="sheet__copy">
+        <h3>Trail Race</h3>
+        <p class="meta">Program management, Cornell, Oct to Nov 2026. Seven-person team.</p>
+        <p class="sheet__lede">A project plan for a 500-runner charity race with a $100,000 budget envelope, delivered against a fixed deadline.</p>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>Project manager: charter, risk register and status dashboard</dd></div>
           <div><dt>Outcome</dt><dd>All 17 deliverables completed for the Nov 23 deadline</dd></div>
         </dl>
-        <p class="case__meta"><span class="case__tech">Google Sheets · RAG status reporting · risk scoring</span></p>
-        <details class="study">
-          <summary>View case study<span class="visually-hidden">: Trail Race</span></summary>
-          <dl class="study__body">
-            <div><dt>Context</dt><dd>Project Management (ENMGT 5900), seven-person team. The plan covers a race for about 500 runners, with eight months of lead time and a $100,000 budget envelope.</dd></div>
-            <div><dt>Approach</dt><dd>Each deliverable has an owner, a reviewer and a due date. Risks are scored by probability × impact, and a dated log records each status change and decision.</dd></div>
-            <div><dt>Risk I raised</dt><dd>My Nov 13 schedule check found four federal holidays on the critical path, enough to shrink the one-week race buffer to one day. I logged it as R09 with a mitigation plan: add the holidays to the Gantt chart and re-baseline milestones through change control. Its $1,703 exposure went into the budget’s contingency reserve.</dd></div>
-            <div><dt>Open at last update</dt><dd>The dashboard was last updated Nov 20. The overall status was yellow. The holiday decision was still pending, four risks had no named owner, and a WBS table double-counted one line ($95,156 against the $79,915 budget summary), with a correction assigned.</dd></div>
-            <div><dt>Limits</dt><dd>This is a plan for an event that was never run.</dd></div>
-          </dl>
-        </details>
-      </article>
+        <details><summary>How it went</summary><div>
+          <p><b>Approach.</b> Each deliverable has an owner, a reviewer and a due date. Risks are scored by probability × impact, and a dated log records each status change.</p>
+          <p><b>The holiday risk.</b> I logged it as R09 with a mitigation plan: add the holidays to the Gantt chart and re-baseline through change control. Its $1,703 exposure went into the contingency reserve.</p>
+          <p><b>Open at last update, Nov 20.</b> Status was yellow. The holiday decision was pending and four risks had no named owner.</p>
+          <p><b>Limits.</b> This is a plan for an event that was never run.</p>
+        </div></details>
+      </div>
+    </div>
+  </article>
 
-      <!-- FIGORO -->
-      <article class="case case--wide" id="project-figoro" aria-labelledby="figoro-h">
-        <figure class="shot shot--metrics" aria-labelledby="figoro-cap">
-          <div class="metrics">
-            <div class="metric">
-              <p class="metric__tag">Early-warning metric</p>
-              <p class="metric__name">Seven-day plan completion</p>
-              <p class="metric__def">Share of started plans that reach a confirmed time and venue within seven days</p>
-            </div>
-            <div class="metric">
-              <p class="metric__tag">Reliable metric</p>
-              <p class="metric__name">Monthly organizer churn</p>
-              <p class="metric__def">Share of last month’s active organizers who start no plan this month</p>
-            </div>
-          </div>
-          <figcaption id="figoro-cap">Success metrics from my product/market fit analysis</figcaption>
-        </figure>
-        <div class="case__body">
-          <p class="case__kind">Product management <span aria-hidden="true">·</span> Cornell, Fall 2026</p>
-          <h3 id="figoro-h">FIGORO</h3>
-          <p class="case__sum">A product concept for Gen Z group hangouts: shared availability, venue choice, voting and cost splitting in one app.</p>
-          <dl class="case__facts">
-            <div><dt>My contribution</dt><dd>Competitor analysis, product/market fit metrics and the pitch’s path to profitability</dd></div>
-            <div><dt>Outcome</dt><dd>Two success metrics and a modeled variable cost of about $1.63 per completed plan</dd></div>
-          </dl>
-          <p class="case__meta"><span class="case__tech">User research · Five Forces · Unit economics</span></p>
-          <details class="study">
-            <summary>View case study<span class="visually-hidden">: FIGORO</span></summary>
-            <dl class="study__body">
-              <div><dt>Customer research</dt><dd>Our four-person team ran 12 user interviews and a 14-response survey and built customer profiles. The pattern: plans scatter across group chats, maps and review apps, finding a shared free time takes a long thread, and the host ends up chasing friends for money.</dd></div>
-              <div><dt>Competitive analysis</dt><dd>I scored FIGORO against WhatsApp, Google Maps and Partiful. Our Five Forces analysis rated the threat of substitutes high, because each piece of planning is already free elsewhere and switching costs are low.</dd></div>
-              <div><dt>Product decisions</dt><dd>Keep the core free. Make the invite the main distribution channel, so a friend can add availability and vote with almost no setup. Compete with AI assistants on what one chat can’t do: gather input from four to eight people, settle a vote and split the cost.</dd></div>
-              <div><dt>Success metrics</dt><dd>Seven-day plan completion is the fast signal and tests whether people prefer the bundle. Monthly churn of active organizers is the reliable one, because organizers bring the group with them. The 5% monthly churn benchmark applies only once paid membership exists.</dd></div>
-              <div><dt>Unit economics</dt><dd>I owned the pitch’s path to profitability: about $1.63 of variable cost per completed plan, fixed costs, break-even arithmetic, and 11 roadblocks with mitigations.</dd></div>
-              <div><dt>Limits</dt><dd>A concept and pitch, with no product built and no users. Preference for the bundle is a hypothesis, the premium price isn’t set, and the market beyond the launch area hasn’t been sized.</dd></div>
-            </dl>
-          </details>
-        </div>
-      </article>
-
-      <!-- SilverFile -->
-      <article class="case" id="project-silverfile" aria-labelledby="silverfile-h">
-        <figure class="shot shot--graph">
-          <a class="shot__link" href="silverfile-agent-graph.png" target="_blank" rel="noopener">
-            <picture>
-              <source type="image/avif" srcset="./src/assets/img/silverfile-graph-760.avif 760w, ./src/assets/img/silverfile-graph-1400.avif 1400w" sizes="(min-width: 900px) 40vw, 92vw">
-              <source type="image/webp" srcset="./src/assets/img/silverfile-graph-760.webp 760w, ./src/assets/img/silverfile-graph-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 92vw">
-              <img src="./src/assets/img/silverfile-graph-760.png" width="760" height="475" alt="SilverFile’s agent graph: an orchestrator routes work to intake, eligibility, computation, review, human review, document extraction and finalize, and each agent reports back to it." loading="lazy" decoding="async">
-            </picture>
-            <span class="shot__zoom" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Enlarge</span><span class="visually-hidden">Open the full-size architecture diagram in a new tab</span>
-          </a>
-          <figcaption>SilverFile multi-agent architecture</figcaption>
-        </figure>
-        <p class="case__kind">AI system <span aria-hidden="true">·</span> Cornell, Oct 2026</p>
-        <h3 id="silverfile-h">SilverFile</h3>
-        <p class="case__sum">Six AI agents prepare a draft tax return for a volunteer preparer to review.</p>
-        <dl class="case__facts">
-          <div><dt>My contribution</dt><dd>Security controls, the Review agent and system integration</dd></div>
-          <div><dt>Outcome</dt><dd>Every figure traces to its source document; unusual cases go to a person</dd></div>
+  <article class="sheet sheet--figoro" id="figoro" data-tone="orange">
+    <div class="sheet__in">
+      <div class="sheet__copy">
+        <h3>FIGORO</h3>
+        <p class="meta">Product management, Cornell, Fall 2026. Four-person team.</p>
+        <p class="sheet__lede">A product concept for group hangouts: shared availability, venue choice, voting and cost splitting in one app.</p>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>Competitor analysis, product/market fit metrics and the path to profitability</dd></div>
+          <div><dt>Outcome</dt><dd>Two success metrics and a modeled variable cost of about $1.63 per completed plan</dd></div>
         </dl>
-        <p class="case__meta"><span class="case__tech">LangGraph · MCP · Python</span> <a href="https://github.com/SJAlanA/kushim-silverfile-team3" target="_blank" rel="noopener">Repository<span class="visually-hidden"> for SilverFile on GitHub, opens in a new tab</span></a></p>
-        <details class="study">
-          <summary>View case study<span class="visually-hidden">: SilverFile</span></summary>
-          <dl class="study__body">
-            <div><dt>Context</dt><dd>Applied AI for Technical Teams (ENMGT 5405), six-person team. The system drafts a 2025 Form 1040-SR for older adults served by Kushim Financial, the course’s case company.</dd></div>
-            <div><dt>What I built</dt><dd>An SSN gate that accepts only 900-series test numbers and stores the last four digits; PII masking; a prompt-injection scan for uploaded documents; and the Review / Audit agent. I also set up the repository and CI and merged every branch into one system.</dd></div>
-            <div><dt>Key decision</dt><dd>Review doesn’t trust other agents’ totals. It recomputes each line from the source records and sends failures back to the agent at fault. A third failed review goes to a person.</dd></div>
-            <div><dt>Team result</dt><dd>Nine named human-in-the-loop conditions and 264 offline tests.</dd></div>
-            <div><dt>Limits</dt><dd>No encryption at rest and no dashboard login (it runs only on the local machine). Review uses the same tax-math tools as Computation, so its independence comes from recomputing against source documents.</dd></div>
-          </dl>
-        </details>
-      </article>
+        <details><summary>How it went</summary><div>
+          <p><b>Research.</b> 12 user interviews and a 14-response survey. Plans scatter across chats, maps and review apps, and the host ends up chasing friends for money.</p>
+          <p><b>Metrics.</b> Seven-day plan completion is the fast signal. Monthly churn of active organizers is the reliable one, because organizers bring the group with them.</p>
+          <p><b>Limits.</b> A concept and pitch, with no product built and no users.</p>
+        </div></details>
+      </div>
+      <div class="sheet__art">
+        <div class="meet" id="meet">
+          <p class="meet__q">When is everyone free?</p>
+          <table><thead><tr><td></td><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody></tbody></table>
+          <p class="meet__a" aria-live="polite"></p>
+          <p class="meet__n">Tap the grid. An illustration of the core idea with sample data, not the product.</p>
+        </div>
+      </div>
+    </div>
+  </article>
 
-      <!-- VBF Analyzer -->
-      <article class="case" id="project-vbf-analyzer" aria-labelledby="vbf-h">
-        <figure class="shot shot--flow" aria-labelledby="vbf-cap">
-          <ol class="flow">
-            <li>VBF firmware file</li>
-            <li>Parse metadata</li>
-            <li>Map memory sections</li>
-            <li>Decompress LZSS data</li>
-            <li>Validate CRCs</li>
-            <li>Structured view for testing</li>
-          </ol>
-          <figcaption id="vbf-cap">Conceptual workflow. The tool itself is private client work.</figcaption>
-        </figure>
-        <p class="case__kind">Engineering tool <span aria-hidden="true">·</span> Tata Elxsi</p>
-        <h3 id="vbf-h">VBF Analyzer</h3>
-        <p class="case__sum">A Python tool that unpacks vehicle firmware files for security testing.</p>
-        <dl class="case__facts">
-          <div><dt>My contribution</dt><dd>Built the parser, CRC validation and LZSS decompression</dd></div>
+  <article class="sheet sheet--silver" id="silverfile" data-tone="dark">
+    <div class="sheet__in">
+      <div class="sheet__art graph">
+        <svg id="graph" viewBox="0 0 640 560" role="img" aria-label="SilverFile’s agent graph. An orchestrator hands work to intake, extraction, eligibility, computation and review, with a separate path to human review."></svg>
+        <p class="graph__cap">Each hand-off goes through the orchestrator. <a href="assets/silverfile-graph-1400.webp" target="_blank" rel="noopener">See the real graph<span class="vh"> (opens in a new tab)</span></a></p>
+      </div>
+      <div class="sheet__copy">
+        <h3>SilverFile</h3>
+        <p class="meta">AI system, Cornell, Oct 2026. Six-person team.</p>
+        <p class="sheet__lede">Six AI agents prepare a draft tax return for a volunteer preparer to review.</p>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>Security controls, the Review agent and system integration</dd></div>
+          <div><dt>Outcome</dt><dd>Every figure traces to its source document. Unusual cases go to a person.</dd></div>
+        </dl>
+        <details><summary>How it went</summary><div>
+          <p><b>What I built.</b> An SSN gate that accepts only 900-series test numbers, PII masking, a prompt-injection scan for uploads, and the Review agent. I also set up the repository and CI and merged every branch.</p>
+          <p><b>Key decision.</b> Review doesn’t trust other agents’ totals. It recomputes each line from the source records. A third failed review goes to a person.</p>
+          <p><b>Limits.</b> No encryption at rest and no dashboard login. It runs only on the local machine.</p>
+        </div></details>
+        <p class="sheet__links"><a href="https://github.com/SJAlanA/kushim-silverfile-team3" target="_blank" rel="noopener">Repository<span class="vh"> for SilverFile (opens in a new tab)</span></a> <span>LangGraph, MCP, Python</span></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="sheet sheet--vbf" id="vbf">
+    <div class="sheet__in">
+      <div class="sheet__copy">
+        <h3>VBF Analyzer</h3>
+        <p class="meta">Engineering tool, Tata Elxsi</p>
+        <p class="sheet__lede">A Python tool that unpacks vehicle firmware files for security testing.</p>
+        <dl class="facts">
+          <div><dt>My part</dt><dd>The parser, CRC validation and LZSS decompression</dd></div>
           <div><dt>Outcome</dt><dd>Adopted by the team for analysis of production firmware</dd></div>
         </dl>
-        <p class="case__meta"><span class="case__tech">Python · CRC · LZSS · CAN</span></p>
-        <details class="study">
-          <summary>View case study<span class="visually-hidden">: VBF Analyzer</span></summary>
-          <dl class="study__body">
-            <div><dt>Context</dt><dd>VBF (Volvo Binary Format) files package the firmware flashed onto an ECU. Security testing needs a reliable view of what’s inside: metadata, memory sections and integrity data.</dd></div>
-            <div><dt>What I built</dt><dd>A parser that extracts that structure, validates CRCs and decompresses LZSS-compressed data. Separately, Python scripts that automate CAN communication to flash VBF files onto a Jaguar Land Rover ECU during penetration testing.</dd></div>
-            <div><dt>Limits</dt><dd>Client work, so the code isn’t published and nothing here shows real firmware.</dd></div>
-          </dl>
-        </details>
-      </article>
-    </div>
-
-    <details class="more" id="more-projects">
-      <summary><span class="more__label">More projects</span> <span class="more__count">5</span></summary>
-      <div class="more__grid">
-        <article class="mini" id="project-recruiting-ai" aria-labelledby="recruit-h">
-          <p class="case__kind">Business case <span aria-hidden="true">·</span> Cornell, Oct 2026</p>
-          <h3 id="recruit-h">Recruiting AI</h3>
-          <p>A proposal, not a built system: a $240,000, 16-week AI screening build for a financial services client case. I wrote the pitch and memo and designed the flow: a Screening Agent scores against a recruiter-approved rubric, a Verifier checks every claim, and a recruiter confirms every rejection.</p>
-          <p><b>My call:</b> interview booking stays on Greenhouse’s existing self-scheduling, with no AI build.</p>
-          <p class="mini__note">Team estimate: about 125 recruiter hours a week, eight-month payback.</p>
-        </article>
-        <article class="mini" id="project-ta-triage" aria-labelledby="ta-h">
-          <p class="case__kind">Automation <span aria-hidden="true">·</span> Sep 2026</p>
-          <h3 id="ta-h">TA Triage</h3>
-          <p>An n8n workflow where Claude sorts student email into disputes, content questions and logistics, then routes each one. Disputes and anything under 70% confidence go to a TA first.</p>
-          <p class="case__tech">n8n · Claude API · Gmail API</p>
-        </article>
-        <article class="mini" id="project-spray-drone" aria-labelledby="drone-h">
-          <p class="case__kind">Team lead <span aria-hidden="true">·</span> CEG</p>
-          <h3 id="drone-h">Spray Drone</h3>
-          <p>An autonomous drone that sprays a farmer-defined field and docks to recharge. I led the 16-person team across mechanical, electronics and software, and owned budget and integration.</p>
-        </article>
-        <article class="mini" id="project-sewer-robot" aria-labelledby="sewer-h">
-          <p class="case__kind">Embedded</p>
-          <h3 id="sewer-h">Sewer Robot</h3>
-          <p>A manhole-cleaning robot that keeps people out of hazardous spaces. I designed current-sensor obstacle detection and PID motor control.</p>
-          <p class="case__tech">Embedded C · PID control</p>
-        </article>
-        <article class="mini" id="project-crash-detect" aria-labelledby="crash-h">
-          <p class="case__kind">Machine learning</p>
-          <h3 id="crash-h">Crash Detect</h3>
-          <p>Road accident detection from video with ResNet-18 features and an MLP classifier, built into a mobile alert app. 89.73% AUC (ranking quality across thresholds, not accuracy).</p>
-          <p class="case__tech">Python · ResNet-18 · OpenCV</p>
-        </article>
+        <details><summary>How it went</summary><div>
+          <p>VBF (Volvo Binary Format) files package the firmware flashed onto an ECU. The parser extracts metadata, memory sections and integrity data. Separate Python scripts automate CAN communication to flash files onto a Jaguar Land Rover ECU during penetration testing.</p>
+          <p><b>Limits.</b> Client work, so the code isn’t published.</p>
+        </div></details>
       </div>
-    </details>
-  </section>
-
-  <!-- 03 LEADERSHIP. Old links to #ch3 land here. -->
-  <section class="section" id="leadership" aria-labelledby="leadership-h">
-    <span class="alias" id="ch3"></span>
-    <header class="section__head">
-      <p class="section__n" aria-hidden="true">03</p>
-      <h2 class="disp section__title" id="leadership-h">Leadership</h2>
-    </header>
-    <div class="lead">
-      <div class="lead__text">
-        <header class="role__head">
-          <h3>Projects Student Director, CEG Tech Forum</h3>
-          <p class="role__meta"><span>Jul 2023 – May 2024</span><span>College of Engineering, Guindy</span></p>
-        </header>
-        <div class="lead__block">
-          <p class="lead__nums"><span><b>150+</b> students</span><span><b>14+</b> concurrent projects</span></p>
-          <p>Owned scope, milestones and cross-team dependencies from kickoff to final demo, and launched a project-based learning program with faculty support.</p>
-        </div>
-        <div class="lead__block">
-          <p class="lead__src">Kurukshetra, CEG’s techno-management festival</p>
-          <p class="lead__nums"><span><b>1,000+</b> participants</span><span><b>20+</b> events</span></p>
-          <p>Coordinated logistics, event planning and finance across teams.</p>
-        </div>
-        <p class="small"><a href="https://www.linkedin.com/posts/sahaijordialana_projects-cegtechforum-kurukshetra-activity-7198382442422951937-2-xW" target="_blank" rel="noopener">My reflection on leading the projects vertical<span class="visually-hidden"> (LinkedIn), opens in a new tab</span></a></p>
+      <div class="sheet__art">
+        <ol class="unpack" aria-label="How the tool works, conceptually">
+          <li><b>Firmware file</b><i></i></li>
+          <li><b>Read the metadata</b><i></i></li>
+          <li><b>Map the memory sections</b><i></i></li>
+          <li><b>Decompress the data</b><i></i></li>
+          <li><b>Check every CRC</b><i></i></li>
+        </ol>
       </div>
-      <figure class="lead__fig">
-        <picture>
-          <source type="image/avif" srcset="./src/assets/img/technovation-800.avif 800w, ./src/assets/img/technovation-1400.avif 1400w" sizes="(min-width: 900px) 45vw, 92vw">
-          <source type="image/webp" srcset="./src/assets/img/technovation-800.webp 800w, ./src/assets/img/technovation-1400.webp 1400w" sizes="(min-width: 900px) 45vw, 92vw">
-          <img src="./src/assets/img/technovation-1400.jpg" srcset="./src/assets/img/technovation-800.jpg 800w, ./src/assets/img/technovation-1400.jpg 1400w" sizes="(min-width: 900px) 45vw, 92vw" width="1400" height="787" alt="About sixty students gathered on the stage at Anna University under a banner for Technovation, an inter-college project competition." loading="lazy" decoding="async">
-        </picture>
-        <figcaption>Technovation, where a team I led presented among 40+ teams</figcaption>
-      </figure>
     </div>
-    <ul class="also">
-      <li><b>Team lead,</b> 16-person spraying-drone team. <a href="#project-spray-drone">See the project</a></li>
-      <li><b>Elected member,</b> Cornell Graduate Product Management Club</li>
-    </ul>
-  </section>
+  </article>
+</section>
 
-  <!-- 04 EDUCATION. Old links to #ch1 land here. -->
-  <section class="section" id="education" aria-labelledby="education-h">
-    <span class="alias" id="ch1"></span>
-    <header class="section__head">
-      <p class="section__n" aria-hidden="true">04</p>
-      <h2 class="disp section__title" id="education-h">Education</h2>
-    </header>
-    <div class="edu">
-      <article class="degree">
-        <p class="degree__when">May 2027 <span class="degree__note">(expected)</span></p>
-        <div>
-          <h3>M.Eng., Engineering Management <span class="degree__school">Cornell University, Ithaca, NY</span></h3>
-          <p>Project Management · Applied AI for Technical Teams · Decision Framing and Analytics · Product Management (Spring 2027)</p>
-          <p>Student Assistant, Negotiations and Contracts, Fall 2026</p>
-        </div>
-      </article>
-      <article class="degree">
-        <p class="degree__when">Jun 2024</p>
-        <div>
-          <h3>B.E., Electronics and Communication Engineering <span class="degree__school">College of Engineering, Guindy, Anna University, Chennai</span></h3>
-          <p>GPA 3.69 / 4.00</p>
-        </div>
-      </article>
+<section class="more" aria-labelledby="more-h">
+  <h2 id="more-h">And five more</h2>
+  <ul data-sc-in>
+    <li><h3>Recruiting AI</h3><p>A proposal for a $240,000, 16-week AI screening build. A recruiter confirms every rejection. Team estimate: about 125 recruiter hours a week, eight-month payback.</p></li>
+    <li><h3>TA Triage</h3><p>An n8n workflow where Claude sorts student email. Disputes and anything under 70% confidence go to a TA first.</p></li>
+    <li><h3>Spray Drone</h3><p>An autonomous drone that sprays a field and docks to recharge. I led the 16-person team and owned budget and integration.</p></li>
+    <li><h3>Sewer Robot</h3><p>A manhole-cleaning robot. I designed current-sensor obstacle detection and PID motor control in embedded C.</p></li>
+    <li><h3>Crash Detect</h3><p>Accident detection from video with ResNet-18 features, built into a mobile alert app. 89.73% AUC.</p></li>
+  </ul>
+</section>
+
+<!-- 5 · WARMTH -->
+<section class="people" id="people" data-sc-act="pin" data-sc-span="2" data-nav="people">
+  <div class="people__stage" data-sc-stage>
+    <canvas id="dots" role="img" aria-label="150 dots, one per student, sorting themselves into 14 project groups."></canvas>
+    <div class="people__copy">
+      <h2>150+ students. 14+ projects. One plan.</h2>
+      <p>As Projects Student Director of CEG Tech Forum, I owned scope, milestones and cross-team dependencies from kickoff to final demo.</p>
+      <p class="meta">College of Engineering, Guindy. Jul 2023 to May 2024. One dot per student, group sizes illustrative.</p>
     </div>
-  </section>
+  </div>
+</section>
+<section class="crew" data-sc-act="flow" data-nav="people">
+  <figure class="crew__photo"><img src="/assets/technovation.webp" srcset="/assets/technovation-s.webp 900w, /assets/technovation.webp 1800w" sizes="100vw" width="1800" height="1350" loading="lazy" alt="About fifty students on stage at Anna University under a Technovation banner."></figure>
+  <div class="crew__copy" data-sc-in>
+    <h3>Kurukshetra, CEG’s techno-management festival</h3>
+    <p>1,000+ participants and 20+ events. I coordinated logistics, event planning and finance across teams. Pictured: Technovation, where a team I led presented among 40+ teams.</p>
+    <p><a href="https://www.linkedin.com/posts/sahaijordialana_projects-cegtechforum-kurukshetra-activity-7198382442422951937-2-xW" target="_blank" rel="noopener">What I learned leading it<span class="vh"> (LinkedIn, opens in a new tab)</span></a></p>
+  </div>
+</section>
 
-  <!-- 05 SKILLS -->
-  <section class="section" id="skills" aria-labelledby="skills-h">
-    <header class="section__head">
-      <p class="section__n" aria-hidden="true">05</p>
-      <h2 class="disp section__title" id="skills-h">Skills</h2>
-    </header>
-    <dl class="skills">
-      <div><dt>Program and project management</dt><dd>Charters, risk registers, RAG dashboards, release gates, requirements traceability, budgets, Jira, IBM DOORS</dd></div>
-      <div><dt>Product strategy and analytics</dt><dd>User interviews, competitor analysis, product/market fit metrics, unit economics, business cases</dd></div>
-      <div><dt>AI and automation</dt><dd>LangGraph agents, MCP, Claude API, human-in-the-loop design, evaluations, prompt-injection defenses, n8n</dd></div>
-      <div><dt>Software and engineering</dt><dd>Python, C, C++, Bash, Git and CI, OpenCV, embedded (Arduino, PID control)</dd></div>
-      <div><dt>Automotive cybersecurity</dt><dd>ECU validation, penetration testing, firmware analysis, CAN, UDS, IDS / SAM / TLS, CANoe, Ghidra, Wireshark</dd></div>
-    </dl>
-  </section>
+<!-- 6 · CLARITY -->
+<section class="edu" id="education" data-sc-act="flow" data-nav="education">
+  <h2 class="vh">Education and skills</h2>
+  <div class="edu__two">
+    <div data-sc-in><h3>Cornell University</h3><p class="edu__deg">M.Eng., Engineering Management</p><p class="meta">Expected May 2027. Ithaca, NY.</p><p>Project Management, Applied AI for Technical Teams, Decision Framing and Analytics, and Product Management in Spring 2027. Student Assistant for Negotiations and Contracts. Elected member, Graduate Product Management Club.</p></div>
+    <div data-sc-in><h3>Anna University</h3><p class="edu__deg">B.E., Electronics and Communication</p><p class="meta">June 2024. College of Engineering, Guindy, Chennai.</p><p>GPA 3.69 / 4.00.</p></div>
+  </div>
+  <dl class="skills">
+    <div><dt>Programs</dt><dd>Charters, risk registers, RAG dashboards, release gates, requirements traceability, budgets, Jira, IBM DOORS</dd></div>
+    <div><dt>Product</dt><dd>User interviews, competitor analysis, product/market fit metrics, unit economics, business cases</dd></div>
+    <div><dt>AI</dt><dd>LangGraph agents, MCP, Claude API, human-in-the-loop design, evaluations, prompt-injection defenses, n8n</dd></div>
+    <div><dt>Software</dt><dd>Python, C, C++, Bash, Git and CI, OpenCV, embedded (Arduino, PID control)</dd></div>
+    <div><dt>Security</dt><dd>ECU validation, penetration testing, firmware analysis, CAN, UDS, IDS / SAM / TLS, CANoe, Ghidra, Wireshark</dd></div>
+  </dl>
+</section>
 
-  <!-- 06 CONTACT -->
-  <section class="section contact" id="contact" aria-labelledby="contact-h">
-    <header class="section__head">
-      <p class="section__n" aria-hidden="true">06</p>
-      <h2 class="disp section__title" id="contact-h">Contact</h2>
-    </header>
-    <div class="contact__grid">
-      <div>
-        <p class="contact__lede">Open to technical program, product and engineering roles from mid-2027, and to relocating.</p>
-        <div class="contact__mail">
-          <p class="contact__address">sa2525@cornell.edu</p>
-          <a class="btn btn--primary" href="mailto:sa2525@cornell.edu">Email me</a>
-          <p class="contact__alt">Personal email: <a href="mailto:sahaijordialan@gmail.com">sahaijordialan@gmail.com</a></p>
-        </div>
-        <ul class="contact__links">
-          <li><a href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)<span class="visually-hidden">, opens in a new tab</span></a></li>
-          <li><a href="https://www.linkedin.com/in/sahaijordialan" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden">, opens in a new tab</span></a></li>
-          <li><a href="https://github.com/SJAlanA" target="_blank" rel="noopener">GitHub<span class="visually-hidden">, opens in a new tab</span></a></li>
-        </ul>
-      </div>
-      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-timeout="15000" aria-labelledby="form-h">
-        <h3 id="form-h">Or send a message</h3>
-        <input type="hidden" name="access_key" value="434b1c42-4a2b-4667-b8ad-07b38de0ac61">
-        <input type="hidden" name="subject" value="New message from your portfolio">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="form__row">
-          <label for="f-name">Name</label>
-          <input id="f-name" name="name" autocomplete="name" required>
-        </div>
-        <div class="form__row">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="form__row">
-          <label for="f-msg">Message</label>
-          <textarea id="f-msg" name="message" rows="5" required></textarea>
-        </div>
-        <button class="btn btn--primary" type="submit">Send message</button>
-        <p class="form__status" role="status" aria-live="polite"></p>
-      </form>
+<!-- 7 · RESOLVE -->
+<section class="contact" id="contact" data-tone="orange" data-sc-act="flow" data-nav="contact"><div class="contact__in">
+  <div class="contact__grid">
+    <div class="contact__lead">
+      <h2>Ready from mid-2027.</h2>
+      <p>I’m open to technical program, product and engineering roles, and to relocating.</p>
+      <p class="contact__mail"><a href="mailto:sa2525@cornell.edu">sa2525@cornell.edu</a></p>
+      <div class="slot slot--contact" data-slot="contact"><img class="slot__still" src="/assets/car-closed.webp" alt="" width="960" height="340" loading="lazy"></div>
     </div>
-  </section>
-
+    <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" data-timeout="15000" aria-labelledby="form-h">
+      <h3 id="form-h">Or send a message</h3>
+      <input type="hidden" name="access_key" value="434b1c42-4a2b-4667-b8ad-07b38de0ac61">
+      <input type="hidden" name="subject" value="New message from your portfolio">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" required></textarea>
+      <button class="btn btn--solid" type="submit">Send message</button>
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <footer class="foot"><p>© 2026 S J Alan Anbu Kulandainathan</p><p><a href="https://www.linkedin.com/in/sahaijordialan" target="_blank" rel="noopener">LinkedIn</a> <a href="https://github.com/SJAlanA" target="_blank" rel="noopener">GitHub</a> <a href="https://leetcode.com/u/Sahai-Jordi-Alan-A/" target="_blank" rel="noopener">LeetCode</a> <a href="Alan_Anbu_Kulandainathan_Resume.pdf" target="_blank" rel="noopener">Résumé</a></p></footer>
+</div></section>
 </main>
 
-<footer class="footer">
-  <p>© 2026 S J Alan Anbu Kulandainathan</p>
-  <p><a href="https://leetcode.com/u/Sahai-Jordi-Alan-A/" target="_blank" rel="noopener">LeetCode<span class="visually-hidden">, opens in a new tab</span></a> <span aria-hidden="true">·</span> <a href="#top">Back to top</a></p>
-</footer>
-
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="/src/page.js"></script>
 </body>
 </html>

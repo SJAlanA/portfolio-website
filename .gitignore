@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local working files. The site itself lives in the project root.
+.playwright-mcp
+scrollcraft/builds/*/*
+!scrollcraft/builds/*/BRIEF.md
