@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 
 // Plain static site: one HTML page, one stylesheet, one small script, images.
-// `base` matches the GitHub Pages project path.
+// Relative `base`: works at sjalan.dev and at the GitHub Pages project path.
 export default defineConfig({
-  base: '/portfolio-website/',
+  base: './',
 })

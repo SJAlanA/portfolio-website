@@ -2,7 +2,7 @@
 
 A one-page portfolio for technical program management and engineering roles: experience, selected projects, leadership, education and contact. A 3D car comes apart to show the parts of the work.
 
-**Live:** https://sjalana.github.io/portfolio-website/
+**Live:** https://sjalan.dev/
 
 ## Run it
 
@@ -10,7 +10,7 @@ A one-page portfolio for technical program management and engineering roles: exp
 npm install
 npm run dev       # local development
 npm run build     # production build into dist/
-npm run preview   # serve the production build at /portfolio-website/
+npm run preview   # serve the production build
 ```
 
 Plain HTML, CSS and JS on [Vite](https://vite.dev). The only runtime dependency is [three.js](https://threejs.org), loaded after the page for the 3D car.
