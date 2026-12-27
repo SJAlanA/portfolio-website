@@ -209,6 +209,19 @@ vwLast = innerWidth; vhLast = innerHeight; resize(); document.fonts.ready.then(r
   } catch (e) { root.classList.add('no-3d'); console.info('3D view unavailable, showing stills.'); drawParts(); }
 })();
 
+/* ---- résumé viewer: opens on the page, back button closes it, plain PDF link without script ---- */
+const cvBox = $('#cv');
+if (cvBox.showModal) {
+  const zoom = $('.cv__zoom'), view = $('.cv__view');
+  const setZoom = (on) => { const mid = (view.scrollTop + view.clientHeight / 2) / view.scrollHeight; cvBox.toggleAttribute('data-zoom', on); zoom.setAttribute('aria-pressed', on); zoom.textContent = on ? 'Zoom out' : 'Zoom in'; view.scrollTo(on ? (view.scrollWidth - view.clientWidth) * (phone.matches ? 0 : 0.5) : 0, view.scrollTop < 4 ? 0 : mid * view.scrollHeight - view.clientHeight / 2); };
+  $$('[data-cv]').forEach((a) => { const n = $('.vh', a); if (n) n.textContent = ' (opens on this page)'; a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); setMenu(false); setZoom(false); cvBox.showModal(); view.scrollTo(0, 0); $('#cv-h').focus(); history.pushState({ cv: true }, ''); }); });
+  zoom.addEventListener('click', () => setZoom(!cvBox.hasAttribute('data-zoom')));
+  $('.cv__x').addEventListener('click', () => cvBox.close());
+  cvBox.addEventListener('click', (e) => { if (e.target === cvBox) cvBox.close(); });
+  cvBox.addEventListener('close', () => { if (history.state?.cv) history.back(); });
+  addEventListener('popstate', () => { if (cvBox.open) cvBox.close(); });
+}
+
 /* ---- form: same service as the live site, reports the real outcome ---- */
 const form = $('#contact-form'), status = $('.form__status'), button = $('button[type="submit"]', form), EMAIL = 'sa2525@cornell.edu'; let pending = false;
 function fallback(msg) { status.dataset.kind = 'err'; status.textContent = `${msg} Your message is still here. `; const a = document.createElement('a'); a.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Hello from your portfolio')}&body=${encodeURIComponent(form.elements.message.value)}`; a.textContent = `Email it to ${EMAIL} instead`; status.append(a, '.'); }

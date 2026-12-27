@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "resume": "swift scripts/resume-image.swift"
   },
   "devDependencies": {
     "three": "^0.188.0",

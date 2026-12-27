@@ -21,6 +21,7 @@ Plain HTML, CSS and JS on [Vite](https://vite.dev). The only runtime dependency 
 - `src/car.js`, `src/ecu.js`: the car and its computer, modelled in code. `src/scene.js` poses them, `src/studio.js` lights them.
 - `src/scrollcraft.css`, `src/scrollcraft.js`: the scroll engine.
 - `public/assets/`: photos, screenshots, fonts, and still images of the car for when 3D can't run.
+- `scripts/resume-image.swift`: run `npm run resume` after replacing the résumé PDF. It redraws the image the on-page viewer shows (macOS only).
 - `public/`: résumé, icons and the 1200 × 630 social preview (`og-image.jpg`).
 
 ## Deployment
