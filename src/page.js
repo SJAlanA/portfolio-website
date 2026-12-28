@@ -237,7 +237,8 @@ let vwLast = 0, vhLast = 0; // phone toolbars resize the viewport constantly: ig
 addEventListener('resize', () => { if (innerWidth === vwLast && phone.matches && Math.abs(innerHeight - vhLast) < 120) return; vwLast = innerWidth; vhLast = innerHeight; resize(); });
 vwLast = innerWidth; vhLast = innerHeight; resize(); document.fonts.ready.then(resize);
 
-(async () => {
+// Reduced motion on a phone: stills that sit in the page. Nothing to load, nothing to trail behind.
+if (reduce && phone.matches) { root.classList.add('no-3d'); drawParts(); } else (async () => {
   try {
     await document.fonts.load('700 20px "Funnel Display"');
     const { createUnit } = await import('./scene.js');
